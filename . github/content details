@@ -1,0 +1,4 @@
+github/
+    └── workflows/
+        ├── flutter_test.yml         # Flutter CI
+        └── flask_backend.yml        # Flask CI
