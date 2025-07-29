@@ -1,11 +1,11 @@
 // Home screen with navigation
-import '../../main.dart'; // Import the main file to access MyHomePage
 import 'package:flutter/material.dart';
+import 'package:flutter_frontend/screens/settings/settings_screen.dart';
 
 class HomePage extends StatelessWidget {
   final String userName;
 
-  const HomePage({super.key, required this.userName});
+  const HomePage({super.key, required this.userName, required String title});
 
   @override
   Widget build(BuildContext context) {
@@ -20,8 +20,21 @@ class HomePage extends StatelessWidget {
           BottomNavigationBarItem(icon: Icon(Icons.search), label: "Browse"),
           BottomNavigationBarItem(icon: Icon(Icons.bolt), label: "Generate"),
           BottomNavigationBarItem(icon: Icon(Icons.photo), label: "Gallery"),
-          BottomNavigationBarItem(icon: Icon(Icons.settings), label: "Settings"),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: "Settings",
+          ),
         ],
+        onTap: (index) {
+          if (index == 4) {
+            // Settings tab index
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const SettingsPage()),
+            );
+          }
+          // Handle other tabs if needed
+        },
       ),
       body: SafeArea(
         child: Padding(
@@ -31,12 +44,33 @@ class HomePage extends StatelessWidget {
             children: [
               Align(
                 alignment: Alignment.topRight,
-                child: Icon(Icons.settings),
+                child: IconButton(
+                  icon: const Icon(Icons.settings),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SettingsPage(),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                "Welcome to Rupa",
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 10),
               Text(
                 "Hello, $userName",
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 8),
               const Text("What would you like to do today?"),
@@ -65,4 +99,3 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-

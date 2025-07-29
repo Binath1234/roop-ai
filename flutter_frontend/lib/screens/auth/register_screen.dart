@@ -48,62 +48,85 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
               const SizedBox(height: 20),
               const Center(
-                child: Text(
-                  "Welcome to ROOP",
-                  style: TextStyle(fontSize: 18),
-                ),
+                child: Text("Welcome to ROOP", style: TextStyle(fontSize: 18)),
               ),
               const SizedBox(height: 30),
               Form(
                 key: _formKey,
                 child: Column(
                   children: [
-                    _inputField("Name", controller: _nameController, validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Name is required';
-                      }
-                      return null;
-                    }),
+                    _inputField(
+                      "Name",
+                      controller: _nameController,
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return 'Name is required';
+                        }
+                        return null;
+                      },
+                    ),
                     const SizedBox(height: 15),
-                    _inputField("Mobile Number", controller: _mobileController, keyboardType: TextInputType.phone, validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Mobile number is required';
-                      }
-                      if (!RegExp(r'^\d{10,}$').hasMatch(value)) {
-                        return 'Enter a valid mobile number';
-                      }
-                      return null;
-                    }),
+                    _inputField(
+                      "Mobile Number",
+                      controller: _mobileController,
+                      keyboardType: TextInputType.phone,
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return 'Mobile number is required';
+                        }
+                        if (!RegExp(r'^\d{10,}$').hasMatch(value)) {
+                          return 'Enter a valid mobile number';
+                        }
+                        return null;
+                      },
+                    ),
                     const SizedBox(height: 15),
-                    _inputField("E-mail", controller: _emailController, keyboardType: TextInputType.emailAddress, validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Email is required';
-                      }
-                      if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-                        return 'Enter a valid email';
-                      }
-                      return null;
-                    }),
+                    _inputField(
+                      "E-mail",
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return 'Email is required';
+                        }
+                        if (!RegExp(
+                          r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                        ).hasMatch(value)) {
+                          return 'Enter a valid email';
+                        }
+                        return null;
+                      },
+                    ),
                     const SizedBox(height: 15),
-                    _inputField("Password", controller: _passwordController, isPassword: true, validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Password is required';
-                      }
-                      if (value.length < 6) {
-                        return 'Password must be at least 6 characters';
-                      }
-                      return null;
-                    }),
+                    _inputField(
+                      "Password",
+                      controller: _passwordController,
+                      isPassword: true,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Password is required';
+                        }
+                        if (value.length < 6) {
+                          return 'Password must be at least 6 characters';
+                        }
+                        return null;
+                      },
+                    ),
                     const SizedBox(height: 15),
-                    _inputField("Re-type Password", controller: _rePasswordController, isPassword: true, validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please re-type your password';
-                      }
-                      if (value != _passwordController.text) {
-                        return "Passwords don't match";
-                      }
-                      return null;
-                    }),
+                    _inputField(
+                      "Re-type Password",
+                      controller: _rePasswordController,
+                      isPassword: true,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please re-type your password';
+                        }
+                        if (value != _passwordController.text) {
+                          return "Passwords don't match";
+                        }
+                        return null;
+                      },
+                    ),
                     const SizedBox(height: 25),
                   ],
                 ),
@@ -111,12 +134,17 @@ class _RegisterPageState extends State<RegisterPage> {
               SizedBox(
                 height: 48,
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.lightBlue),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.lightBlue,
+                  ),
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => HomePage(userName: _nameController.text)),
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              HomePage(title: 'Home', userName: ''),
+                        ),
                       );
                     }
                   },
@@ -137,12 +165,17 @@ class _RegisterPageState extends State<RegisterPage> {
                     child: SizedBox(
                       height: 40,
                       child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(backgroundColor: Colors.lightBlue),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.lightBlue,
+                        ),
                         onPressed: () {
                           if (_formKey.currentState!.validate()) {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (context) => HomePage(userName: _nameController.text)),
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    HomePage(title: 'Home', userName: ''),
+                              ),
                             );
                           }
                         },
@@ -172,12 +205,12 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Widget _inputField(
-      String label, {
-        bool isPassword = false,
-        TextEditingController? controller,
-        String? Function(String?)? validator,
-        TextInputType keyboardType = TextInputType.text,
-      }) {
+    String label, {
+    bool isPassword = false,
+    TextEditingController? controller,
+    String? Function(String?)? validator,
+    TextInputType keyboardType = TextInputType.text,
+  }) {
     return TextFormField(
       controller: controller,
       obscureText: isPassword,
