@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../main.dart'; // Import the main file to access MyHomePage
+// Import the main file to access MyHomePage
 import '/screens/feedback/feedback_screen.dart'; // Add this line with your other imports
+import '/screens/home/home_screen.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({Key? key}) : super(key: key);
@@ -173,7 +174,8 @@ class SettingsPage extends StatelessWidget {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const MyHomePage(title: 'Home'),
+                builder: (context) =>
+                    const HomePage(title: 'Home', userName: ''),
               ),
             );
           }
